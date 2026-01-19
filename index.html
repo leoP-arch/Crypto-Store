@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Servicios</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --usdt-color: #26a17b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; padding-bottom: 50px;}
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        
+     
+        header { text-align: center; margin-bottom: 40px; padding-top: 20px; }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; background-color: var(--card-bg); margin-bottom: 15px; object-fit: cover; border: 2px solid var(--accent); }
+        h1 { font-size: 1.8rem; margin-bottom: 5px; }
+        p.subtitle { color: var(--text-secondary); margin-bottom: 20px; }
+
+   
+        .section-title { border-bottom: 1px solid #334155; padding-bottom: 10px; margin-bottom: 20px; font-size: 1.2rem; color: var(--accent); margin-top: 40px;}
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; border: 1px solid #334155; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+        .product-card:hover { border-color: var(--accent); transform: translateY(-3px);}
+        .product-name { font-size: 1.1rem; font-weight: bold; margin-bottom: 10px; }
+        .product-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 15px; }
+        .price-tag { color: var(--usdt-color); font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; display: block; }
+        .buy-btn { background-color: var(--accent); color: #000; border: none; padding: 10px; width: 100%; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        .buy-btn:hover { background-color: var(--accent-hover); }
+
+
+        .links-container { display: flex; flex-direction: column; gap: 10px; }
+        .link-btn { background-color: var(--card-bg); color: var(--text-main); padding: 15px; text-align: center; text-decoration: none; border-radius: 8px; font-weight: 600; border: 1px solid #334155; transition: 0.2s; }
+        .link-btn:hover { border-color: var(--accent); background-color: #263346; }
+
+
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+        .modal-content { background-color: var(--card-bg); padding: 30px; border-radius: 12px; max-width: 400px; width: 90%; text-align: center; position: relative; border: 1px solid var(--accent); }
+        .close { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: var(--text-secondary); }
+        .crypto-address { background: #0f172a; padding: 10px; border-radius: 6px; word-break: break-all; font-family: monospace; font-size: 0.85rem; margin: 15px 0; user-select: all; border: 1px dashed var(--text-secondary); }
+        .confirm-btn { background-color: #25D366; color: white; text-decoration: none; padding: 12px 20px; border-radius: 6px; display: inline-block; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header id="header-area"></header>
+    
+    <div id="links-area" class="links-container"></div>
+
+    <h2 class="section-title">Tienda con Crypto (USDT/USDC)</h2>
+    <div id="products-area" class="products-grid"></div>
+
+    <footer style="text-align: center; margin-top: 50px; color: #666; font-size: 0.8rem;">
+        <p>© 2026 - Actualizado Automáticamente</p>
+    </footer>
+</div>
+
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>Instrucciones de Pago</h3>
+        <p style="font-size:0.9rem; color:#ccc; margin-top:5px">Producto: <strong id="modalProduct" style="color:var(--accent)"></strong></p>
+        <div style="margin: 20px 0; border-top:1px solid #333; border-bottom:1px solid #333; padding:15px 0;">
+            <p>Envía <strong id="modalPrice" style="color:var(--usdt-color)"></strong> a la red <strong id="modalNetwork">TRC20</strong>:</p>
+            <div class="crypto-address" id="modalWallet">CARGANDO...</div>
+        </div>
+        <a id="confirmLink" href="#" target="_blank" class="confirm-btn">📩 Confirmar por WhatsApp</a>
+    </div>
+</div>
+
+<script>
+
+    const CONFIG = {
+        nombre: "coding´s P-Arch",
+        descripcion: "Desarrollador Web | Developer Independiente",
+        fotoPerfil: "img.png", 
+        telefonoWhatsApp: "5200000000", 
+        
+    
+        billetera: "TUn_Direccion_Larga_De_USDT_TRC20_Aqui",
+        redCrypto: "Tron (TRC20)", 
+
+      
+        enlaces: [
+            { titulo: "🚀 Crear cuenta en Binance", url: "https://binance.com/..." },
+            { titulo: "📸 Mi instagram", url: "https://instagram.com/..." },
+            { titulo: "💼 Mis proyectos", url: "https://misitio.com" }
+        ],
+
+      
+        productos: [
+            { 
+                nombre: "E-Book de Inversión", 
+                precio: 10, 
+                descripcion: "Guía PDF para principiantes." 
+            },
+            { 
+                nombre: "Asesoría Privada (1h)", 
+                precio: 50, 
+                descripcion: "Videollamada 1 a 1 para resolver dudas técnicas." 
+            },
+            { 
+                nombre: "Pack de Scripts", 
+                precio: 25, 
+                descripcion: "Códigos listos para usar en tus proyectos." 
+            },
+            { 
+                nombre: "Auditoría Web", 
+                precio: 100, 
+                descripcion: "Reviso tu sitio y te doy un reporte de seguridad." 
+            },
+            { 
+                nombre: "Web Page", 
+                precio: 100, 
+                descripcion: "creation to the web page" 
+            }
+           
+        ]
+    };
+
+
+   
+    document.getElementById('header-area').innerHTML = `
+        <img src="${CONFIG.fotoPerfil}" alt="Perfil" class="avatar">
+        <h1>${CONFIG.nombre}</h1>
+        <p class="subtitle">${CONFIG.descripcion}</p>
+    `;
+
+  
+    const linksContainer = document.getElementById('links-area');
+    CONFIG.enlaces.forEach(link => {
+        linksContainer.innerHTML += `<a href="${link.url}" target="_blank" class="link-btn">${link.titulo}</a>`;
+    });
+
+  
+    const productsContainer = document.getElementById('products-area');
+    CONFIG.productos.forEach(prod => {
+        productsContainer.innerHTML += `
+            <div class="product-card">
+                <div>
+                    <div class="product-name">${prod.nombre}</div>
+                    <p class="product-desc">${prod.descripcion}</p>
+                    <span class="price-tag">${prod.precio} USDT</span>
+                </div>
+                <button class="buy-btn" onclick="openModal('${prod.nombre}', ${prod.precio})">Comprar</button>
+            </div>
+        `;
+    });
+
+   
+    const modal = document.getElementById("paymentModal");
+    
+    function openModal(name, price) {
+        modal.style.display = "flex";
+        document.getElementById("modalProduct").innerText = name;
+        document.getElementById("modalPrice").innerText = price + " USDT";
+        document.getElementById("modalNetwork").innerText = CONFIG.redCrypto;
+        document.getElementById("modalWallet").innerText = CONFIG.billetera;
+        
+        const msg = `Hola ${CONFIG.nombre}, envío pago de ${price} USDT por "${name}". Mi hash/comprobante es: `;
+        document.getElementById("confirmLink").href = `https://wa.me/${900000000}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function closeModal() { modal.style.display = "none"; }
+    window.onclick = function(e) { if(e.target == modal) closeModal(); }
+
+</script>
+</body>
+</html>
